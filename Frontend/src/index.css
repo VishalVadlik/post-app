@@ -1,0 +1,128 @@
+* {
+  margin: 0px;
+  padding: 0px;
+  box-sizing: border-box;
+}
+
+.box {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to right, #e0c3fc, #8ec5fc);
+}
+
+.create-post-section {
+  width: 320px;
+  padding: 25px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.create-post-section form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.create-post-section input,
+.create-post-section button {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.create-post-section button {
+  background: #646cff;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+
+
+.post-feed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  color: black;
+  background: linear-gradient(to right, #dfe9f3, #ffffff);
+  font-size: large;
+  font-style: italic;
+  text-align: center;
+
+}
+
+.post-feed div {
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  margin-top: 5px;
+}
+
+.post-feed img {
+  width: 250px;
+  border-radius: 10px;
+}
+
+
+.btns {
+  display: flex;
+  justify-content: space-between;
+
+
+}
+
+.post-feed button {
+  margin: 5px;
+  padding: 5px;
+  font-size: 15px;
+
+}
+
+.btns button {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+
+.edit-btn {
+  background-color: royalblue;
+  color: white;
+}
+
+.delete-btn {
+  background-color: red;
+  color: white;
+}
+
+.btns button:hover {
+  transform: scale(1.1);
+}
+
+.btn {
+  background-color: red;
+}
+
+.btn button {
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 8px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn button:hover {
+  transform: translateX(-3px);
+}
