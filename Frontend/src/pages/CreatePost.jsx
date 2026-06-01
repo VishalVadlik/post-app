@@ -9,7 +9,7 @@ const CreatePost = () => {
   const handleSubmit = (e) => {
     e.preventDefault()
     const formData = new FormData(e.target)
-    axios.post("http://localhost:3000/create-post", formData)
+    axios.post("https://post-app-ilp0.onrender.com/create-post", formData)
       .then((res) => {
         toast.success('🎉 Post Created Successfully!', {
           position: "top-right",

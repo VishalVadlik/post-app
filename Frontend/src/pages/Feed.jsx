@@ -17,7 +17,7 @@ const Feed = () => {
         }
     ]);
     const fetchPosts = () => {
-        axios.get('http://localhost:3000/posts')
+        axios.get("https://post-app-ilp0.onrender.com/posts")
             .then((res) => {
                 // console.log(res.data)
                 setPosts(res.data.post)
@@ -40,7 +40,7 @@ const Feed = () => {
         }
         try {
             await axios.delete(
-                `http://localhost:3000/post/${id}`
+                `https://post-app-ilp0.onrender.com/post/${id}`
 
             )
             toast.success('✅ Post Deleted Successfully!', {
@@ -82,7 +82,7 @@ const Feed = () => {
             />
             <div className="btn">
                 <Link to="/"><button>
-                   ←Create-Post
+                    ←Create-Post
                 </button></Link>
             </div>
 

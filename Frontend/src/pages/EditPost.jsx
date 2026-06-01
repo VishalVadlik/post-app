@@ -27,7 +27,7 @@ const EditPost = () => {
 
         formData.append("caption", caption);
         formData.append("image", image);
-        await axios.patch(`http://localhost:3000/post/${id}`, formData)
+        await axios.patch(`https://post-app-ilp0.onrender.com/post/${id}`, formData)
             .then((res) => {
                 toast.success('🎉 Post Updated Successfully!', {
                     position: "top-right",
