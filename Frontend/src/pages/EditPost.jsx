@@ -12,6 +12,7 @@ const EditPost = () => {
     const navigate = useNavigate();
     const { id } = useParams();
     console.log(id);
+    const [loading, setLoading] = useState(false);
 
 
     const [caption, setCaption] = useState("");
@@ -19,6 +20,7 @@ const EditPost = () => {
 
     const handleUpdate = async (e) => {
         e.preventDefault();
+        setLoading(true);
         // console.log("Update Button click");
         // console.log("id",id);
         // console.log("caption",caption);
@@ -49,6 +51,8 @@ const EditPost = () => {
             }).catch((err) => {
                 console.log(err)
                 alert("Error updating post");
+            }).finally(() => {
+                setLoading(false);
             })
 
     }
@@ -85,7 +89,13 @@ const EditPost = () => {
                             onChange={(e) => setCaption(e.target.value)}
                         />
 
-                        <button>Update</button>
+                        {loading && (
+                            <p>⏳ updating post , please wait...</p>
+                        )}
+
+                        <button type="submit" disabled={loading}>
+                                Update
+                        </button>
 
                     </form>
                 </div>

@@ -9,12 +9,13 @@ import 'react-toastify/dist/ReactToastify.css';
 
 
 const Feed = () => {
+   
     const [posts, setPosts] = useState([
-        {
-            _id: "1",
-            image: "https://ik.imagekit.io/nypbhqf2j/image_vrvVo1ZKK.jpg",
-            caption: "Vishal Photo"
-        }
+        // {
+        //     _id: "1",
+        //     image: "https://ik.imagekit.io/nypbhqf2j/image_vrvVo1ZKK.jpg",
+        //     caption: "Vishal Photo"
+        // }
     ]);
     const fetchPosts = () => {
         axios.get("https://post-app-ilp0.onrender.com/posts")
@@ -39,6 +40,7 @@ const Feed = () => {
             return
         }
         try {
+   
             await axios.delete(
                 `https://post-app-ilp0.onrender.com/post/${id}`
 

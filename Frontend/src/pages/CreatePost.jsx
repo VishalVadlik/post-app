@@ -1,13 +1,16 @@
-import React from 'react'
+import React, { useState } from 'react'
 import axios from "axios"
 import { useNavigate } from 'react-router-dom'
 import { ToastContainer, toast, Bounce } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
+
 const CreatePost = () => {
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const handleSubmit = (e) => {
     e.preventDefault()
+    setLoading(true)
     const formData = new FormData(e.target)
     axios.post("https://post-app-ilp0.onrender.com/create-post", formData)
       .then((res) => {
@@ -31,6 +34,8 @@ const CreatePost = () => {
       .catch((err) => {
         console.log(err)
         alert("Error creating post")
+      }).finally(() => {
+        setLoading(false);
       })
   }
   return (
@@ -58,7 +63,13 @@ const CreatePost = () => {
           <form onSubmit={handleSubmit}>
             <input type="file" name='image' accept='image/*' />
             <input type="text" name='caption' placeholder='Enter your caption' />
-            <button type='submit'>Submit</button>
+            {loading && (
+              <p>⏳ Creating post, please wait...</p>
+            )}
+
+            <button type="submit" disabled={loading}>
+              Create Post
+            </button>
           </form>
 
         </section>
